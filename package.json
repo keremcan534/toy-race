@@ -1,7 +1,7 @@
 {
   "name": "toy-race",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Toy Race - a top-down racing game with car upgrades, a garage, four tracks and four race modes.",
   "type": "module",
   "scripts": {
