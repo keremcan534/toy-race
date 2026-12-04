@@ -17,6 +17,13 @@ const screenVariants = {
   exit: { opacity: 0, scale: 0.98 }
 };
 
+const SAFE_AREA_PADDING = {
+  paddingTop: 'env(safe-area-inset-top, 0px)',
+  paddingRight: 'env(safe-area-inset-right, 0px)',
+  paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+  paddingLeft: 'env(safe-area-inset-left, 0px)',
+} as const;
+
 const screenTransition = {
   duration: 0.25,
   ease: "circOut"
@@ -82,6 +89,9 @@ export default function App() {
           exit="exit"
           transition={screenTransition}
           className="w-full h-full"
+          // The app draws edge to edge (targetSdk 36, bars hidden), so on newer WebViews the menus
+          // reach under a landscape camera cutout; keep them clear of it. The race HUD pads itself.
+          style={renderedScreen === 'GAME' ? undefined : SAFE_AREA_PADDING}
         >
           {renderedScreen === 'MAIN_MENU' && <MainMenu />}
           {renderedScreen === 'SHOP' && <Shop />}
